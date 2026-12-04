@@ -1,0 +1,5 @@
+,TN,FP,FN,TP
+Rule-based alarm,4201,20,135,22
+Logistic Regression,4127,94,4,153
+Random Forest,4211,10,11,146
+Gradient Boosting,4203,18,13,144

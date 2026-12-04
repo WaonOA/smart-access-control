@@ -1,0 +1,6 @@
+,value
+Incidents in test period,21.0
+Incidents detected by ML (≥ 1 event flagged),21.0
+Incidents detected by rule-based siren,5.0
+"Median time from incident start to first ML flag, s",0.0
+False warnings (10-min bursts) per week,1.23

@@ -1,0 +1,6 @@
+topic,messages,queued during outage
+home/motion,14344,38
+home/door/state,9850,26
+home/access/log,3238,11
+home/alarm/state,1683,8
+home/device/status,46,0

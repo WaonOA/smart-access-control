@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "author": "Smart Access Control System team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnValid",
+      "top": -60,
+      "left": -260,
+      "attrs": {
+        "color": "green",
+        "label": "VALID CARD",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnUnknown",
+      "top": 30,
+      "left": -260,
+      "attrs": {
+        "color": "black",
+        "label": "UNKNOWN CARD",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": 140,
+      "left": -290,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "reed",
+      "top": 320,
+      "left": -230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "reedLabel",
+      "top": 360,
+      "left": -290,
+      "attrs": {
+        "text": "Door reed switch\n(left = closed)"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -120,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 30,
+      "left": 250,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 160,
+      "left": 240,
+      "attrs": {
+        "color": "red",
+        "label": "ARMED/ALARM"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 160,
+      "left": 310,
+      "attrs": {
+        "color": "green",
+        "label": "DISARMED"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 240,
+      "left": 235,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 240,
+      "left": 305,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "btnValid:1.r",
+      "esp:4",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btnValid:2.r",
+      "esp:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btnUnknown:1.r",
+      "esp:16",
+      "gray",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btnUnknown:2.r",
+      "esp:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pir:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir:OUT",
+      "esp:27",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "reed:2",
+      "esp:14",
+      "violet",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "reed:1",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo:V+",
+      "esp:5V",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo:PWM",
+      "esp:13",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "buzzer:2",
+      "esp:25",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledRed:A",
+      "esp:26",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledRed:C",
+      "r1:1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r1:2",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledGreen:A",
+      "esp:33",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledGreen:C",
+      "r2:1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r2:2",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,68 @@
+Smart Access Control System - Serial Monitor output captured in the Wokwi simulator (ESP32, 2026-12-04)
+
+=== Run A: cards, arming, motion while armed, disarm with valid card, remote MQTT command ===
+[00:00:01.400] Smart Access Control System started (sacs-esp32-c40a24)
+EVENT,id,ms,event,uid,result,state,door_open_s
+Serial commands: arm | disarm | unlock | status | card <UID>
+[00:00:01.412] WiFi connecting to Wokwi-GUEST
+[00:00:03.326] WiFi connected, IP 10.10.0.2
+[00:00:05.475] MQTT connected to broker.hivemq.com, subscribed to home/alarm/cmd
+[00:00:05.478] MQTT pub itu/sacs/home/device/status online
+[00:00:05.482] MQTT pub itu/sacs/home/alarm/state disarmed
+[00:00:13.039] RFID UID=04A1B2C3 -> GRANTED
+EVENT,1,13039,card_scan,04A1B2C3,granted,DISARMED,0.0
+[00:00:13.044] MQTT pub itu/sacs/home/access/log {"uid":"04A1B2C3","result":"granted","ms":13040}
+[00:00:13.056] SERVO unlock (5 s)
+[00:00:15.307] RFID UID=9F3E7A11 -> DENIED (unknown card)
+EVENT,2,15307,card_scan,9F3E7A11,denied,DISARMED,0.0
+[00:00:15.312] MQTT pub itu/sacs/home/access/log {"uid":"9F3E7A11","result":"denied","ms":15308}
+[00:00:17.840] CMD arm
+[00:00:17.841] STATE DISARMED -> EXIT_DELAY (arm command)
+[00:00:17.845] MQTT pub itu/sacs/home/alarm/state exit_delay
+[00:00:18.056] SERVO lock
+[00:00:30.005] MQTT pub itu/sacs/home/device/heartbeat {"uptime_s":30,"state":"EXIT_DELAY"}
+[00:00:37.846] STATE EXIT_DELAY -> ARMED (exit delay elapsed)
+[00:00:37.850] MQTT pub itu/sacs/home/alarm/state armed
+[00:00:45.601] PIR motion DETECTED
+EVENT,3,45601,motion,,,ARMED,0.0
+[00:00:45.605] MQTT pub itu/sacs/home/motion detected
+[00:00:45.605] STATE ARMED -> ENTRY_DELAY (motion while armed)
+[00:00:45.620] MQTT pub itu/sacs/home/alarm/state entry_delay
+[00:00:52.242] RFID UID=04A1B2C3 -> GRANTED
+EVENT,4,52242,card_scan,04A1B2C3,granted,ENTRY_DELAY,0.0
+[00:00:52.247] MQTT pub itu/sacs/home/access/log {"uid":"04A1B2C3","result":"granted","ms":52243}
+[00:00:52.258] STATE ENTRY_DELAY -> DISARMED (valid card)
+[00:00:52.262] MQTT pub itu/sacs/home/alarm/state disarmed
+[00:00:52.264] SERVO unlock (5 s)
+[00:00:57.265] SERVO lock
+[00:01:00.009] MQTT pub itu/sacs/home/device/heartbeat {"uptime_s":60,"state":"DISARMED"}
+[00:01:10.372] MQTT recv itu/sacs/home/alarm/cmd status
+[00:01:10.372] CMD status
+[00:01:10.374] STATUS state=DISARMED door=closed wifi=up mqtt=up
+[00:01:30.013] MQTT pub itu/sacs/home/device/heartbeat {"uptime_s":90,"state":"DISARMED"}
+
+=== Run B: door opened while armed, no card -> alarm after 15 s entry delay ===
+[00:00:23.796] CMD arm
+[00:00:23.797] STATE DISARMED -> EXIT_DELAY (arm command)
+[00:00:23.801] MQTT pub itu/sacs/home/alarm/state exit_delay
+[00:00:43.801] STATE EXIT_DELAY -> ARMED (exit delay elapsed)
+[00:00:43.805] MQTT pub itu/sacs/home/alarm/state armed
+[00:01:00.349] REED door OPEN
+EVENT,3,60349,door_open,,,ARMED,0.0
+[00:01:00.353] MQTT pub itu/sacs/home/door/state open
+[00:01:00.353] STATE ARMED -> ENTRY_DELAY (door opened while armed)
+[00:01:00.368] MQTT pub itu/sacs/home/alarm/state entry_delay
+[00:01:15.367] STATE ENTRY_DELAY -> ALARM (entry delay elapsed, no valid card)
+[00:01:15.369] BUZZER ON - alarm, Telegram alert is sent by Node-RED
+[00:01:15.373] MQTT pub itu/sacs/home/alarm/state triggered
+[00:01:21.915] REED door CLOSED (open 21.6 s)
+EVENT,4,81916,door_close,,,ALARM,21.6
+[00:01:21.920] MQTT pub itu/sacs/home/door/state closed
+[00:01:24.496] RFID UID=9F3E7A11 -> DENIED (unknown card)
+EVENT,5,84496,card_scan,9F3E7A11,denied,ALARM,0.0
+
+=== Broker side: messages received by an external MQTT client subscribed to itu/sacs/# ===
+itu/sacs/home/device/status      online                              (retained)
+itu/sacs/home/alarm/state        disarmed                            (retained)
+itu/sacs/home/alarm/cmd          status                              (sent by the client)
+itu/sacs/home/device/heartbeat   {"uptime_s":90,"state":"DISARMED"}

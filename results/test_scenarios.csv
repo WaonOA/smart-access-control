@@ -1,0 +1,12 @@
+No.,Scenario,Initial state,Expected behaviour,Observed final state,Telegram alerts,Result
+1,"Valid card, system disarmed",DISARMED,"Access granted, servo unlocks for 5 s, event logged",DISARMED,0,PASS
+2,Unknown card,DISARMED,"Access denied, door stays locked, event logged",DISARMED,0,PASS
+3,"Arm by card hold, leave within 20 s",DISARMED,"Exit delay 20 s, door opening ignored, then ARMED",ARMED,0,PASS
+4,Arm command from dashboard,DISARMED,"EXIT_DELAY, ARMED after 20 s",ARMED,0,PASS
+5,"Owner enters: door opened, card within 15 s",ARMED,"ENTRY_DELAY, disarmed by card, no alarm",DISARMED,0,PASS
+6,Entry without card (intrusion),ARMED,"ALARM after 15 s, siren on, Telegram alert",ALARM,1,PASS
+7,Motion while armed,ARMED,"ENTRY_DELAY, ALARM after 15 s",ALARM,1,PASS
+8,Alarm cancelled by valid card,ALARM,"Siren off, DISARMED",DISARMED,0,PASS
+9,Alarm cancelled by disarm command,ALARM,DISARMED via MQTT command,DISARMED,0,PASS
+10,Unknown card while armed,ARMED,"Denied, stays ARMED, event logged",ARMED,0,PASS
+11,Wi-Fi lost during intrusion,ARMED,Siren works offline; alert and queued MQTT messages sent after reconnect,ALARM,1,PASS

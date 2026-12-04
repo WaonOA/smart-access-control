@@ -1,0 +1,4 @@
+model,CV F1 (default),CV F1 (tuned),best_params
+Logistic Regression,0.5094964006277578,0.5506263132276439,"{'C': 0.01, 'penalty': 'l2'}"
+Random Forest,0.8286319195887701,0.8463053570531015,"{'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 3, 'n_estimators': 300}"
+Gradient Boosting,0.8270147809755587,0.8572432708370122,"{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 400}"

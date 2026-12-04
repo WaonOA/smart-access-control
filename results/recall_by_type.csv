@@ -1,0 +1,5 @@
+anomaly_type,events,model_recall,rule_recall,incidents,incidents_detected_model,incidents_detected_rule
+brute_force,34,1.0,0.0,5,5,0
+door_held,8,0.625,0.0,4,4,0
+intrusion,22,1.0,1.0,5,5,5
+night_entry,93,0.914,0.0,7,7,0

@@ -1,0 +1,16 @@
+,value
+Simulated days,365
+"Sensor events (card, door, PIR)",27432
+Card scans: granted / denied,2945 / 293
+Door openings,4925
+PIR motion events,14344
+Arming cycles (EXIT_DELAY → ARMED),512
+Alarms triggered,58
+  of them real intrusions,21
+  of them false alarms (PIR / slow card),37
+Telegram alerts sent,58
+"Median alert latency after alarm, s",0.82
+"Max alert latency, s",1.9
+Wi-Fi outages,23
+MQTT messages queued during outages,83
+Intrusions detected by the siren logic,21 of 22
